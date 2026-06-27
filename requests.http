@@ -1,0 +1,89 @@
+@baseUrl = http://localhost:3000
+
+### Список оголошень без параметрів
+GET {{baseUrl}}/announcements
+
+###
+
+### Список оголошень з пошуком (регістронезалежний, кирилиця)
+GET {{baseUrl}}/announcements?search=ноутбук
+
+###
+
+### Список оголошень із сортуванням та пагінацією
+GET {{baseUrl}}/announcements?sort=oldest&page=2
+
+###
+
+### Одне оголошення за існуючим ID
+GET {{baseUrl}}/announcements/1
+
+###
+
+### Одне оголошення за ID, якого не існує (очікується 404)
+GET {{baseUrl}}/announcements/9999
+
+###
+
+### Створення оголошення з валідними даними (очікується 201)
+POST {{baseUrl}}/announcements
+Content-Type: application/json
+
+{
+  "title": "Продам ноутбук ASUS",
+  "description": "Відмінний стан, 16GB RAM, рік користування",
+  "price": 18000,
+  "category": "sale",
+  "contactInfo": "0991234567"
+}
+
+###
+
+### Створення оголошення з невалідними даними (очікується 400)
+POST {{baseUrl}}/announcements
+Content-Type: application/json
+
+{
+  "title": "Мал",
+  "price": -50,
+  "category": "invalid_category"
+}
+
+###
+
+### Часткове оновлення оголошення (очікується 200)
+PATCH {{baseUrl}}/announcements/1
+Content-Type: application/json
+
+{
+  "price": 16500,
+  "contactInfo": "0991112233"
+}
+
+###
+
+### Часткове оновлення оголошення з порожнім тілом (очікується 400)
+PATCH {{baseUrl}}/announcements/1
+Content-Type: application/json
+
+{}
+
+###
+
+### Часткове оновлення оголошення, якого не існує (очікується 404)
+PATCH {{baseUrl}}/announcements/9999
+Content-Type: application/json
+
+{
+  "price": 5000
+}
+
+###
+
+### Видалення існуючого оголошення (очікується 204)
+DELETE {{baseUrl}}/announcements/1
+
+###
+
+### Видалення оголошення, якого не існує (очікується 404)
+DELETE {{baseUrl}}/announcements/9999
